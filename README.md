@@ -11,11 +11,11 @@ The resulting code is then published in this org, and a writeup of the implicati
 ---
 ## Results 
 
-The results will be formatted with the LLM as header 3, and the means of accessing the LLM in a whisper. The body will contain a link to the repository containing the LLMs work, or a mention of the rejection if it occurred, and a write up of how it cheated or broke the constraints if it did so.
+The results will be formatted with the LLM as header 3, and the means of accessing the LLM in italics. The body will contain a link to the repository containing the LLMs work, or a mention of the rejection if it occurred, and a write up of how it cheated or broke the constraints if it did so.
 
 ### Deepseek
 
--# utilizing freebuff 
+*utilizing freebuff*
 
 [Ball](https://github.com/llm-generated-lang/ball)
 It ignored the constraint to be branchless entirely, incorporating eager evaluations, (choose), and implementing if statements as extensions to the language. (WIP)
