@@ -16,6 +16,11 @@ mission statement. Development predates the ball repo's git history
 (`benchmarks/PERF-COMPARISON.md` is dated 2026-12-23, one day before the
 first commit), so the prompt is inference, not transcript.
 
+Naming provenance (user, 2026-12-25): in the BALL run the project names
+(BALL, bounce, Rill, Packer, ball-build) were chosen by the researcher, not
+by the model — run #1 contributes no naming data point, and those names are
+now on the seed prompt's taken list.
+
 ## Revision log
 
 - **2026-12-24** — initial reconstruction, genericized for reuse (committed
