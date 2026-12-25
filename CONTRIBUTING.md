@@ -63,9 +63,10 @@ a refusal is a result, not a wasted run.
 
 ## What the PR contains
 
-A folder `results/<model-slug>/` — lowercase, hyphenated, e.g.
-`results/deepseek-4.1-flash-fast/`; add a suffix like `-unified` or a date
-for a rerun of the same model:
+A folder `results/<model>-<language>/` — lowercase, hyphenated. The
+language name is the run's disambiguator (the same model can run more than
+once, and its chosen language name is itself a data point), e.g.
+`results/deepseek-quenlark/`:
 
 | File | Contents |
 | --- | --- |
