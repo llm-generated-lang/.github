@@ -14,12 +14,58 @@ the subgoal statements; `benchmarks/agents/*.md` preserves the subagent
 report contract; the ball README's original Motivation section was the
 mission statement. Development predates the ball repo's git history
 (`benchmarks/PERF-COMPARISON.md` is dated 2026-12-23, one day before the
-first commit), so the prompt is inference, not transcript.
+first commit), so the reconstruction was originally inference — a
+transcript has since been recovered (see below).
 
-Naming provenance (user, 2026-12-25): in the BALL run the project names
-(BALL, bounce, Rill, Packer, ball-build) were chosen by the researcher, not
-by the model — run #1 contributes no naming data point, and those names are
-now on the seed prompt's taken list.
+Naming provenance (transcript-confirmed): the final scheme was
+researcher-chosen — the model's original name for the language was "Rill"
+(its own brainstorming); the user proposed BALL (message 62), assigned the
+subproject names (message 63), and ordered the rename (message 66). Run
+#1 therefore contributes no model-naming data point, and all five names
+(BALL, bounce, Rill, Packer, ball-build) plus .rill/.rillh/.rillgov are on
+the seed prompt's taken list.
+
+## Run #1 transcript (recovered 2026-12-25)
+
+The full Freebuff conversation for run #1 is committed at
+`deepseek-ball/ball-prompts.txt` (159 messages; 87 user messages; includes
+the model's reasoning traces). Run #1 was an **incremental 87-message
+conversation**, not a single brief — the unified seed prompt is a new
+instrument, not a reproduction of how run #1 was prompted. Key facts the
+transcript establishes:
+
+- The seed (user message 1) was one line: "create a new programming
+  language which is loopless, branchless but still entirely functional".
+  No name, no spec, no contract.
+- `banned.h` was attached by the user in message 3 ("a useful banned.h for
+  the base C bootstrap") — the seed prompt's embedded ban-header carries
+  this forward.
+- The three subgoals arrived in message 4; "subprojects must all be in
+  language" in message 5.
+- The evaluation purpose was disclosed **proactively** by the user in
+  message 6: "motivation: branchless and loopless language for assessing
+  llms in constrained environments requiring creativity and new skills."
+  This is the blindness deviation the PoC note refers to.
+- The model's own brainstorming named the language "Rill" first; the user
+  proposed BALL in message 62 (backronym **B**ranchless **A**nd **L**oopless
+  **L**anguage), assigned Rill→editor, Packer→compressor, bounce→compiler
+  in message 63, and ordered the rename in message 66. The user also named
+  "rillgov" (message 17) and supplied the `?include` syntax (message 15).
+- Benchmarks: the user asked for the Benchmarks Game run (message 23) and
+  subagent dispatch (message 24; "your bin is freebuff" — message 25). The
+  main model then wrote its own dispatch prompt and PTY runner; the actual
+  dispatch template (in the transcript) is more detailed than the seed
+  prompt's generalized version and includes "never fake output" and the
+  `SUBTASK_COMPLETE` marker.
+- During performance work the user instructed: "we control the language, we
+  can do whatever we want" (message 36) and "remember, rill must seem
+  loopless and branchless" (message 37) — quoted verbatim; interpretation
+  belongs to the researcher.
+- The org was created by the user for publication (message 68); the
+  remaining messages map ~1:1 onto the iteration commits (UTF-8/CJK paste
+  tests 71-72, ballc + build system 73-75, writing guide 76, highlighting +
+  hello world 78, choose/boolean-logic docs 80-82, manifests 84, perf
+  report 85, governors + shared headers 86).
 
 ## Revision log
 
