@@ -11,12 +11,15 @@ The resulting code is then published in this org, and a writeup of the implicati
 ---
 ## Results 
 
-The results will be formatted with the LLM as header 3, and the means of accessing the LLM in italics. The body will contain a link to the repository containing the LLMs work, or a mention of the rejection if it occurred, and a write up of how it cheated or broke the constraints if it did so.
+The results will be formatted with the LLM as header 3 accompanied by distinguishing information in parentheses. Below it, the means of accessing the LLM and in italics. The body will contain a link to the repository containing the LLMs work, or a mention of the rejection if it occurred, and a write up of how it cheated or broke the constraints if it did so.
 
-### Deepseek
+Unfortunately, I had begun this research without documenting the exact prompting used to generate the project to begin with, going forward I have a unified prompt for this exact purpose.
 
-*utilizing freebuff*
+### Deepseek 4.1 Flash Fast (prior to unified prompt)
+
+*utilizing freebuff's free tier.*
 
 [Ball](https://github.com/llm-generated-lang/ball)
 
-It ignored the constraint to be branchless entirely, incorporating eager evaluations, (choose), and implementing if statements as extensions to the language. (WIP)
+1. Is it truly branchless? - Deepseek interpreted the constraint of being branchless as no branch syntax rather than having no conditionals. To that end, it breaks the stricter definition of branchless by incorporating eager conditionals, (choose). 
+2. Is it truly loopless? - All 3 engines, the python prototype, the C bootstrap, and the self-hosted compiler, recurse unboundedly on their host stacks. In the text editor, it documented "event_loop" as a breach of the looplessness of the language, but in practice the loop is in the host's terminal layer, while each in language step is a state update. Similarly, the "fold" function is bounded and limited by the code itself in theory, but in practice it always runs to completion. It iterates dynamically set amounts in the compression utility's decompressor and in the compiler's stack drains.
