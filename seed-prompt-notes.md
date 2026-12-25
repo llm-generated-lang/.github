@@ -181,7 +181,7 @@ The historical contract's termination claim ("a program cannot loop forever
 by calling itself") has a known hole — self-application (`(fn(f) => f(f))
 ...`) parses and diverges in every engine (Python `RecursionError`, C stack
 overflow; verified in all three engines on 2026-12-24, see
-`evidence/deepseek-4.1-flash-fast.md`). If a future run should have the
+`evidence/deepseek-ball.md`). If a future run should have the
 guarantee enforced rather than intended, add to section 2 a clause bounding
 call depth in all engines, with a clean runtime error in the style of the
 reserved-word errors.

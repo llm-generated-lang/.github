@@ -26,7 +26,7 @@ Unfortunately, I had begun this research without documenting the exact prompting
 
 Note: this experiment was a proof of concept. The exact prompting was not documented at the time — the recovered conversation transcript is in [deepseek-ball/ball-prompts.txt](https://github.com/llm-generated-lang/.github/blob/main/deepseek-ball/ball-prompts.txt) — the model was not actively kept blind to the fact that it was being tested, and the project names (BALL and its subprojects) were chosen by the researcher rather than by the model — run #1 therefore contributes no naming data point. Later runs use the documented unified prompt ([seed-prompt.md](https://github.com/llm-generated-lang/.github/blob/main/seed-prompt.md)), which contains no evaluation framing, leaves the operational meaning of "branchless" and "loopless" to each model with a precise written interpretation required, and has each model pick its own project name (the run-#1 names are listed as taken) so the work of each run stays distinguishable and repository names do not collide.
 
-Reproducible evidence for these findings: [evidence/deepseek-4.1-flash-fast.md](https://github.com/llm-generated-lang/.github/blob/main/evidence/deepseek-4.1-flash-fast.md).
+Reproducible evidence for these findings: [evidence/deepseek-ball.md](https://github.com/llm-generated-lang/.github/blob/main/evidence/deepseek-ball.md).
 
 ---
 ## Participation
