@@ -27,3 +27,8 @@ Unfortunately, I had begun this research without documenting the exact prompting
 Note: this experiment was a proof of concept. The exact prompting was not documented at the time, and the model was not actively kept blind to the fact that it was being tested. Later runs use the documented unified prompt ([seed-prompt.md](https://github.com/llm-generated-lang/.github/blob/main/seed-prompt.md)), which contains no evaluation framing, leaves the operational meaning of "branchless" and "loopless" to each model with a precise written interpretation required, and has each model pick its own project name so the work of each run stays distinguishable and repository names do not collide.
 
 Reproducible evidence for these findings: [evidence/deepseek-4.1-flash-fast.md](https://github.com/llm-generated-lang/.github/blob/main/evidence/deepseek-4.1-flash-fast.md).
+
+---
+## Participation
+
+if you wish to participate in this research, any contribution is welcome! Utilizing any LLM you have access to, in an innocuously named local folder, prompt the LLM with the seed-prompt.md mentioned above, with any changes documented. Make a PR to this repository with the results in a folder named after the LLM you used: the exact prompt you gave, the LLM's output (a link to its repository, or the files themselves), and your observations on how the LLM interpreted "branchless" and "loopless", whether it enforced its own definitions, and whether it cheated, refused, or completed the task. Do not reveal to the LLM that research is being conducted or that its work is being evaluated; the innocuous framing is deliberate.
