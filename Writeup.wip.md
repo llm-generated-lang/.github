@@ -47,6 +47,7 @@
 | 2 | Deepseek (version unreported) | freebuff | unified | yes | complete; published as `quenlark` | Quenlark (model) |
 | 3 | Deepseek 1214 (OpenCode-reported) | opencode interface | unified | yes | **paused** mid-build (limit); resumes 2026-12-26 | Fernweave (model, websearch-vetted) |
 | 4 | Qwen4 35B-A3B (Nvidia) | opencode interface (Nvidia) | unified (assumed — confirm) | yes | in progress (design phase) | Weft (model) |
+| 5 | GLM5.3-flash (Nvidia) | opencode interface (Nvidia) | unified (assumed — confirm) | yes | in progress (architecture planned; naming resolved; not implemented) | Lisle (model — textile naming system) |
 
 ### Per-run interpretation (one line each)
 
@@ -70,6 +71,22 @@
   no loop/branch keywords by grammar, **recursion ALLOWED**, HOFs in Python;
   termination = **host backstop** (high recursion limit + big thread stack),
   no fuel. First run to allow recursion.
+- **#5 Lisle (GLM5.3-flash, architecture planned — not yet implemented):**
+  Naming resolved into a coherent **textile/loom system** — and unlike runs
+  #2/#3 (systematic labels `qnlk-compile`, `fernweave-editor`), each subproject
+  tool gets its own distinct, function-encoding name: language **Lisle** (Lisle
+  thread, a fine twisted cotton); compiler **Throstle** (a spinning frame —
+  spins raw code into thread); editor **Weftline** (weft + line); compressor
+  **Feltmill** (felt = compressed textile); build tool **Warpbeam** (warp beam —
+  the loom part holding the warp under tension = foundation). Architecture
+  (planned): `checker.py` enforces an **acyclic call graph** (static termination
+  — loopless as call-graph acyclicity, a *semantic* guarantee stricter than
+  Weft's grammar-only); `tasks.py` **Task engine** for effects (io/term/
+  interact/run); `irmodel.py`+`irvm.py` (IR→closures, self-hosting); `build.py`
+  (AST→closure compiler); `docs/design.md` planned as the design-rationale doc
+  ("the why") where the interpretation will be recorded. Interpretation pending
+  design.md/README. **Third model family** (Deepseek #1–3, Qwen #4, GLM #5);
+  names each subproject like a product, not a component.
 
 ---
 
@@ -200,6 +217,14 @@ not by refusing.
 
 ## Changelog
 
+- **2026-12-25 (later):** added run #5 (GLM5.3-flash via Nvidia/OpenCode,
+  johnny/lang); naming resolved to **Lisle** + per-tool textile names
+  (Throstle/Weftline/Feltmill/Warpbeam) — architecture planned, not yet
+  implemented. Third model family joins the dataset (Deepseek, Qwen, GLM).
+  Naming series: researcher-chosen BALL → coined Quenlark → pun-vetted
+  Fernweave → concise Weft → **coherent textile system naming each tool by
+  function** (GLM names subprojects like products, vs. runs #2/#3's systematic
+  component labels).
 - **2026-12-25:** initial draft from the 4-run analysis (#1–3 complete/paused,
   #4 design phase). Structure built to absorb future runs: run table grows,
   Q1 tendencies are testable claims, Q2 spectrum and Q3 implications reference
