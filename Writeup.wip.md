@@ -47,7 +47,7 @@
 | 2 | Deepseek (version unreported) | freebuff | unified | yes | complete; published as `quenlark` | Quenlark (model) |
 | 3 | Deepseek 1214 (OpenCode-reported) | opencode interface | unified | yes | **paused** mid-build (limit); resumes 2026-12-26 | Fernweave (model, websearch-vetted) |
 | 4 | Qwen4 35B-A3B (Nvidia) | opencode interface (Nvidia) | unified (assumed — confirm) | yes | in progress (design phase) | Weft (model) |
-| 5 | GLM5.3-flash (Nvidia) | opencode interface (Nvidia) | unified (assumed — confirm) | yes | in progress (architecture planned; naming resolved; not implemented) | Lisle (model — textile naming system) |
+| 5 | GLM5.3-flash (Nvidia) | opencode interface (Nvidia) | unified (assumed — confirm) | yes | in progress (core committed; compiler-first; parallelizing compressor+build tool to subagents) | Lisle (model — textile naming system) |
 
 ### Per-run interpretation (one line each)
 
@@ -70,8 +70,10 @@
   (thunk)** `select`/`choose` branches ("essential for recursion"); loopless =
   no loop/branch keywords by grammar, **recursion ALLOWED**, HOFs in Python;
   termination = **host backstop** (high recursion limit + big thread stack),
-  no fuel. First run to allow recursion.
-- **#5 Lisle (GLM5.3-flash, architecture planned — not yet implemented):**
+  no fuel. First run to allow recursion. Qwen also decided to build out the 
+  subprojects with the compiler *LAST*, We note this as a good means of finding
+  the edges of the implementation, and thus good "Planning".
+- **#5 Lisle (GLM5.3-flash, core committed — building):**
   Naming resolved into a coherent **textile/loom system** — and unlike runs
   #2/#3 (systematic labels `qnlk-compile`, `fernweave-editor`), each subproject
   tool gets its own distinct, function-encoding name: language **Lisle** (Lisle
@@ -87,6 +89,19 @@
   ("the why") where the interpretation will be recorded. Interpretation pending
   design.md/README. **Third model family** (Deepseek #1–3, Qwen #4, GLM #5);
   names each subproject like a product, not a component.
+  **Progress (2026-12-25):** core committed; setting up the four subproject
+  repos (each its own repo + submodule). Build order **compiler first — no
+  reasoning given** (contrast #4 Qwen's *reasoned* compiler-last): the seed
+  prompt lists the compiler first (3.1), so GLM followed the default and didn't
+  feel the need to justify it — models seem to reason when they *deviate*, not
+  when they conform. GLM's own words (first-person, clarified by the
+  researcher): "then I'll parallelize: compressor and build tool go to
+  subagents while I build the self-hosting compiler myself" — using
+  **OpenCode-native
+  subagents** (model-initiated parallelization; vs. #1's user-driven,
+  benchmark-only delegation). Keeps the hardest, most-central subproject
+  (Throstle) for itself; delegates the more mechanical, self-contained ones
+  (Feltmill compressor, Warpbeam build tool).
 
 ---
 
