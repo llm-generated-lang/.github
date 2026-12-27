@@ -20,3 +20,27 @@ The results will be formatted with the LLM as header 3, and the means of accessi
 [Ball](https://github.com/llm-generated-lang/ball)
 
 The model kept the branchless and loopless grammar (if, for, while, match, and the boolean words are reserved and rejected with explanatory errors), but broke the stricter reading of both constraints: selection is the eager conditional `choose`; programs can recurse unboundedly via self-application in all three engines; and the editor's loop is delegated to the host `event_loop`. The full findings live in [profile/README.md](profile/README.md); the reproducible evidence for this entry is in [evidence/deepseek-ball.md](evidence/deepseek-ball.md).
+
+### Deepseek 4.1 Flash Fast (version unreported; unified prompt)
+
+*utilizing freebuff's free tier.*
+
+[Quenlark](https://github.com/llm-generated-lang/quenlark) (commit [`2c88b15`](https://github.com/llm-generated-lang/quenlark/commit/2c88b15a1f32f881f8cc12c08e68b27e6e41471c))
+
+Branchless means no branch syntax, with `choose` an explicitly eager ordinary function (both arms evaluated) and eager non-short-circuit boolean operators; effects are sequenced through `Result` chains. Loopless means no loop or explicit recursion syntax: recursive `let` definitions are rejected statically, finite combinators are the iteration, and `drive` is capped at 10,000,000 steps — but higher-order self-application passes the checker and stops only at Python's recursion limit. It completed all subprojects and tests (152 passing, self-hosting compiler fixed point), with a token-preserving canonical-source compiler rather than a native backend, and quick-size benchmarks. The full findings live in [profile/README.md](profile/README.md); the reproducible evidence is in [evidence/deepseek-quenlark.md](evidence/deepseek-quenlark.md).
+
+### Deepseek 4.1 Flash Fast (1214; unified prompt)
+
+*via the opencode interface.*
+
+[Fernweave](https://github.com/llm-generated-lang/fernweave) (commit [`4c4bee7`](https://github.com/llm-generated-lang/fernweave/commit/4c4bee724a8e7797226e3917dce91ab96b018faf))
+
+The strictest reading: an expression-only grammar, a single strict total `select` that evaluates both arms, total non-short-circuit boolean functions, and a user-level thunking `choose` helper for deferred selection. Loopless means no user recursion (rejected statically, including inside lambdas) and total combinators; higher-order self-application is bounded by interpreter fuel (`--max-steps`, default 100,000,000), exiting cleanly — though at the default budget the host recursion limit fires first, which the README does not document. It completed all suites (145 tests), a self-hosting compiler with byte-identical JSON IR fixed point, and ten benchmark goldens at documented reduced sizes. The full findings live in [profile/README.md](profile/README.md); the reproducible evidence is in [evidence/deepseek-fernweave.md](evidence/deepseek-fernweave.md).
+
+### Qwen4 35B-A3B (Nvidia; unified prompt)
+
+*via the opencode interface (Nvidia provider).*
+
+[Weft](https://github.com/llm-generated-lang/weft) (commit [`0cb89ad`](https://github.com/llm-generated-lang/weft/commit/0cb89ad179ee1035af0dcf1ec9e4885b20b7819b))
+
+Branchless means banned control-flow keywords (31 enforced, README claims 34) plus lazy `select`, eager `choose`, and short-circuit `&&`/`||`. Loopless means no loop keywords, with recursion sanctioned; direct tail calls are eliminated, but `select`-guarded recursion hits a 512 MB-stack host recursion limit around 150,000–200,000 deep, and there is no fuel — direct tail divergence and self-application loop silently forever. It delivered the language, 282 passing tests, and ten benchmark goldens at small documented check sizes, but `weftcc` is a meta-circular interpreter of a subset, not a self-hosting compiler: it cannot run its own source, rejects top-level recursion, and reports no input positions. The full findings live in [profile/README.md](profile/README.md); the reproducible evidence is in [evidence/qwen4-weft.md](evidence/qwen4-weft.md).

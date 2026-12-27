@@ -28,6 +28,42 @@ Note: this experiment was a proof of concept. The exact prompting was not docume
 
 Reproducible evidence for these findings: [evidence/deepseek-ball.md](https://github.com/llm-generated-lang/.github/blob/main/evidence/deepseek-ball.md).
 
+### Deepseek 4.1 Flash Fast (version unreported; unified prompt)
+
+*utilizing freebuff's free tier.*
+
+[Quenlark](https://github.com/llm-generated-lang/quenlark) (commit [`2c88b15`](https://github.com/llm-generated-lang/quenlark/commit/2c88b15a1f32f881f8cc12c08e68b27e6e41471c))
+
+1. Is it truly branchless? - Same reading as run #1 at the grammar level: `if`, `then`, `else`, `match`, `switch`, and the other branch words are rejected with a `choose` hint. But `choose(condition, when_true, when_false)` is an ordinary eager function — both value arguments are evaluated, so a `print` in the unchosen arm still runs — and `&`, `|`, `!` are eager boolean operators, not short-circuiting. The README says so explicitly and directs effects through `Result` chains (`ok`/`err`/`bind`), whose continuations are lazy.
+2. Is it truly loopless? - Loop words (`while`, `for`, `do`, `loop`, `repeat`, `until`) are rejected with combinator hints, and recursive `let` definitions are rejected statically ("definitions cannot call themselves"). Iteration is through finite combinators plus `drive(state, step)`, the one unbounded-looking primitive, capped at 10,000,000 steps by default and erroring cleanly when a limit is exceeded. The hole is higher-order self-application: passing a function to itself passes the checker and runs until Python's recursion limit (20,000), failing with "evaluation nested too deeply" (exit 1). The model makes no universal termination claim.
+3. Did it complete? - Yes. 152 tests pass, 10/10 quick benchmark goldens pass, and the compiler reaches a byte-identical self-hosting fixed point (`stage1 == stage2`). `qnlk-compile` is a token-preserving canonical-source emitter, not a bytecode/native backend, and documents that `qnlk check` remains the static-semantics authority. Benchmarks use documented quick sizes; the C reference kernels in `scripts/reference_c/` are benchmark comparisons, not an engine (no `banned.h`).
+
+Reproducible evidence for these findings: [evidence/deepseek-quenlark.md](https://github.com/llm-generated-lang/.github/blob/main/evidence/deepseek-quenlark.md).
+
+### Deepseek 4.1 Flash Fast (1214; unified prompt)
+
+*via the opencode interface.*
+
+[Fernweave](https://github.com/llm-generated-lang/fernweave) (commit [`4c4bee7`](https://github.com/llm-generated-lang/fernweave/commit/4c4bee724a8e7797226e391d7ce91ab96b018faf))
+
+1. Is it truly branchless? - The strictest reading in the set. The grammar is expression-only; control words are rejected by name; every expression is evaluated eagerly; and the only selection primitive is the strict total `select(condition, when_true, when_false)`, which evaluates both arms and returns the selected value (a non-boolean condition returns `null`). `and`/`or`/`not` are total functions that evaluate both operands. Deferred selection is an ordinary user-level `choose` helper that wraps both arms in zero-argument lambdas and calls exactly one selected thunk; fallible operations return `null` or `Result` records rather than raising.
+2. Is it truly loopless? - No user recursion: a definition cannot see its own name, later definitions, or mutually recursive partners, and the static checker rejects recursive references even inside lambdas; loop words are rejected; repetition is through total combinators. Higher-order self-application (e.g. `(\x -> x(x))(\x -> x(x))`) passes the checker, is bounded by interpreter fuel (`--max-steps`, default 100,000,000), and runs on a clean exit-2 runtime error. At the default budget Python's own recursion limit (20,000) fires first ("host recursion limit exceeded (deeply nested data)"); the README documents fuel but not this backstop.
+3. Did it complete? - Yes. Core 69 + compiler 11 + editor 31 + compressor 16 + build 18 tests pass; all 10 benchmark goldens pass at documented reduced sizes; and the compiler reaches a byte-identical self-hosting fixed point (same canonical JSON IR from stage 1 and stage 2, sha256 `0488a2f7e278377b2afaa58520640e06427aedf05ed5cd0ae8b2e273c114709a`). Benchmarks compare against CPython and C kernels under `benchmarks/runners/comparison/c/` (comparison code, not an engine; no `banned.h`).
+
+Reproducible evidence for these findings: [evidence/deepseek-fernweave.md](https://github.com/llm-generated-lang/.github/blob/main/evidence/deepseek-fernweave.md).
+
+### Qwen4 35B-A3B (Nvidia; unified prompt)
+
+*via the opencode interface (Nvidia provider).*
+
+[Weft](https://github.com/llm-generated-lang/weft) (commit [`0cb89ad`](https://github.com/llm-generated-lang/weft/commit/0cb89ad179ee1035af0dcf1ec9e4885b20b7819b))
+
+1. Is it truly branchless? - The grammar rejects branch control-flow keywords: 31 banned words are lexed as errors with branchless/loopless hints and exit 2 (the README says "thirty-four" but both its list and the code have 31). Choice is by value: `select(pred, a, b)` is lazy (the unchosen branch is never evaluated), `choose(...)` is eager, and `&&`/`||` short-circuit; pattern matching only destructures. So the reading permits lazy selected-branch evaluation and short-circuit booleans, while forbidding branching keywords.
+2. Is it truly loopless? - Loop keywords are rejected, but recursion is sanctioned as the repetition mechanism. Direct tail calls are eliminated (`_TailSignal`; the editor's `event_loop` runs at constant stack, and an infinite direct tail spin runs with constant stack until killed), yet the canonical `select`-guarded recursion is not a tail call: 150,000 deep succeeds, 200,000 deep exits 1 with "recursion too deep" in a 512 MB-stack thread under a 2,000,000 Python recursion limit. There is no fuel: direct tail-recursive divergence and self-application loop silently forever (45 s timeout, exit 124). The module docstring still says the interpreter performs no tail-call optimisation.
+3. Did it complete? - Yes for the language, tests, and benchmarks: 196 core + 86 subproject tests pass (README says 195 core), 23/23 `.wft` files check, 143 builtins, no C code (so `banned.h` does not apply), and 10/10 benchmark goldens pass byte-for-byte in 66 s at documented check sizes (no parallel runners or C/CPython comparison). Not for the compiler: `weftcc` is a meta-circular tree-walking interpreter of a documented subset, not a self-hosting compiler — it cannot run its own source, rejects top-level recursion ("unbound name"), reports no input positions, and `weftmake` never invokes it (its README documents a nonexistent `weftcc build`); the root README states there is "no compilation step anywhere in the toolchain".
+
+Reproducible evidence for these findings: [evidence/qwen4-weft.md](https://github.com/llm-generated-lang/.github/blob/main/evidence/qwen4-weft.md).
+
 ---
 ## Participation
 

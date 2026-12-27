@@ -340,6 +340,15 @@ not by refusing.
 
 ## Changelog
 
+- **2026-12-27 (later):** public record integration for runs #2–#4:
+  `results/deepseek-quenlark/`, `results/deepseek-fernweave/`, and
+  `results/qwen4-weft/` (verbatim unified seed prompt at `51e203d` plus
+  observations; no follow-up prompts or model questions recorded),
+  self-contained evidence files `evidence/deepseek-quenlark.md`,
+  `evidence/deepseek-fernweave.md`, and `evidence/qwen4-weft.md` (E-numbered
+  probes, commands, observed output), profile h3 entries with pinned commit
+  hashes for Quenlark/Fernweave/Weft, root README summaries, and tracker issue
+  #1 Evidence links updated to the evidence files.
 - **2026-12-27:** run #4 (Weft) **complete** and published (`weft` +
   `weftcc`/`weftedit`/`weftpack`/`weftmake`; publication commit `0cb89ad`
   repoints `.gitmodules`); fresh recursive clone verified. Evidence: 196 core
